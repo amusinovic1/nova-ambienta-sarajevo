@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="NovaAmbienta Sarajevo. Galerija kuhinja po mjeri, planiranje rasporeda i priprema upita za ponudu.">
+  <meta name="theme-color" content="#f5f0e8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>NovaAmbienta | Kuhinje po mjeri u Sarajevu</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Preskoči na sadržaj</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="#pocetak" aria-label="NovaAmbienta, početna">Nova<span>Ambienta</span><i></i></a>
+    <nav id="site-nav" aria-label="Glavna navigacija"><a href="#radovi">Galerija</a><a href="#planer">Planer kuhinje</a><a href="#kontakt">Kontakt</a></nav>
+    <a class="button dark header-cta" href="#planer">Pripremi upit</a>
+    <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Otvori meni"><span></span><span></span></button>
+  </div></header>
+  <main id="main">
+    <section class="hero" id="pocetak"><div class="wrap hero-inner">
+      <div class="hero-copy"><p class="kicker">NOVAAMBIENTA / SARAJEVO</p><h1>Kuhinja po<br>vašoj <em>mjeri.</em></h1><p>Izaberite kuhinju iz galerije, unesite okvirne dimenzije i pripremite upit za svoj prostor.</p><div class="actions"><a class="button dark" href="#planer">Pokreni planer</a><a class="text-link" href="#radovi">Pogledaj kuhinje</a></div></div>
+      <figure class="hero-photo"><img src="assets/hero.webp" alt="Kuhinja iz portfolija NovaAmbiente" fetchpriority="high"><figcaption>Iz portfolija NovaAmbiente</figcaption></figure>
+    </div></section>
+    <div class="quick"><div class="wrap quick-inner"><a href="#radovi"><b>Pronađi primjer</b><span>Galerija kuhinja</span></a><a href="#planer"><b>Pripremi upit</b><span>Raspored, mjere i usluge</span></a><a href="#kontakt"><b>Nedima Filipovića 3</b><span>NovaAmbienta, Novo Sarajevo</span></a></div></div>
+
+    <section class="section wrap" id="radovi">
+      <div class="section-head"><div><p class="kicker">KUHINJE PO MJERI</p><h2>Galerija kuhinja</h2></div><p>Pogledajte detalje i dodajte kuhinju koja vam se sviđa kao referencu u upit.</p></div>
+      <div class="filters" role="group" aria-label="Filtriraj kuhinje"><button type="button" data-filter="all" aria-pressed="true">Sve kuhinje</button><button type="button" data-filter="modern" aria-pressed="false">Moderne</button><button type="button" data-filter="classic" aria-pressed="false">Klasične</button></div>
+      <div id="gallery" class="gallery"></div>
+      <p class="source"><a href="https://novaambienta.com/kuhinje/kuhinje-po-mjeri/" target="_blank" rel="noopener noreferrer">Službena galerija NovaAmbiente</a><a href="https://novaambienta.com/kuhinje/retro-kuhinje/" target="_blank" rel="noopener noreferrer">Retro kuhinje</a></p>
+    </section>
+
+    <section class="planner section" id="planer"><div class="wrap">
+      <div class="section-head"><div><p class="kicker">UPIT ZA KUHINJU PO MJERI</p><h2>Planer kuhinje</h2></div><p>Za prvi razgovor dovoljne su približne mjere. Ako ih još nemate, zatražite pomoć oko mjerenja.</p></div>
+      <div class="planner-grid"><aside class="planner-side" aria-label="Odabrani primjer i raspored">
+        <figure id="selected" hidden><img id="reference-image" alt=""><figcaption><div><small>Odabrani primjer</small><strong id="reference-title"></strong></div><button type="button" id="remove-reference" class="icon-button" aria-label="Ukloni odabrani primjer">×</button></figcaption></figure>
+        <div id="no-reference"><h3>Primjer iz galerije</h3><p>Ako imate omiljenu kuhinju, dodajte je u upit. Možete nastaviti i bez odabranog primjera.</p><a href="#radovi" class="text-link">Otvori galeriju</a></div>
+        <div class="preview-layout"><h3 id="layout-name">Jedan zid</h3><div class="plan-drawing straight" id="layout-drawing" aria-hidden="true"><span class="wall-a">A</span><span class="wall-b">B</span><span class="wall-c">C</span><span class="island">Otok</span></div><p>Shematski prikaz rasporeda. Mjere unesite u centimetrima.</p></div>
+      </aside>
+      <div class="planner-main">
+        <ol class="progress" aria-label="Koraci upita"><li aria-current="step">Prostor</li><li>Detalji</li><li>Pregled</li></ol>
+        <form id="planner-form">
+          <section class="step" id="step-1"><h3 id="step-1-title" tabindex="-1">Kako izgleda prostor?</h3><fieldset><legend>Raspored kuhinje</legend><div class="layout-options"><label><input type="radio" name="layout" value="straight" checked><span>Jedan zid</span></label><label><input type="radio" name="layout" value="l-shape"><span>L raspored</span></label><label><input type="radio" name="layout" value="u-shape"><span>U raspored</span></label><label><input type="radio" name="layout" value="with-island"><span>S otokom</span></label></div></fieldset>
+            <div id="mobile-sketch"></div><div class="fields measures"><label>Zid A (cm)<input name="a" type="number" min="1" max="2000" inputmode="numeric" placeholder="Npr. 320"></label><label id="measure-b" hidden>Zid B (cm)<input name="b" type="number" min="1" max="2000" inputmode="numeric" placeholder="Npr. 210" disabled></label><label id="measure-c" hidden>Zid C (cm)<input name="c" type="number" min="1" max="2000" inputmode="numeric" placeholder="Npr. 240" disabled></label></div>
+            <div class="fields" id="island-measures" hidden><label>Dužina otoka (cm)<input name="islandLength" type="number" min="1" max="1000" inputmode="numeric" placeholder="Opciono" disabled></label><label>Širina otoka (cm)<input name="islandWidth" type="number" min="1" max="1000" inputmode="numeric" placeholder="Opciono" disabled></label></div>
+            <label class="check"><input type="checkbox" name="unknown"> Još nemam okvirne mjere</label><button type="submit" class="button dark next">Nastavi</button>
+          </section>
+          <section class="step" id="step-2" hidden><h3 id="step-2-title" tabindex="-1">Šta želite uključiti?</h3><div class="fields"><label>Grad ili naselje<input name="city" maxlength="80" placeholder="Npr. Grbavica, Sarajevo"></label><label>Željeni termin<input name="timing" maxlength="80" placeholder="Npr. na proljeće"></label></div>
+            <fieldset><legend>Dodatne usluge za dogovor</legend><div class="checks"><label class="check"><input name="extras" type="checkbox" value="Izlazak na mjerenje"> Izlazak na mjerenje</label><label class="check"><input name="extras" type="checkbox" value="Montaža"> Montaža</label><label class="check"><input name="extras" type="checkbox" value="Savjet o materijalima"> Savjet o materijalima</label></div></fieldset>
+            <label class="notes">Napomena <small>(opciono)</small><textarea name="notes" rows="3" maxlength="450" placeholder="Npr. visoki elementi do plafona i mjesto za samostojeći frižider."></textarea></label><p class="form-note">Tlocrt ili fotografije prostora možete dodati kao prilog kad otvorite e-mail.</p><div class="actions step-actions"><button type="button" class="button outline" data-step="1">Nazad</button><button type="submit" class="button dark">Pregledaj upit</button></div>
+          </section>
+          <section class="step" id="step-3" hidden><h3 id="step-3-title" tabindex="-1">Pregled upita</h3><pre id="message"></pre><p class="form-note">Nacrt ćete otvoriti u svojoj e-mail aplikaciji. Prije slanja možete dodati tlocrt, fotografije ili dodatne napomene.</p><div class="actions step-actions"><button type="button" class="button outline" data-step="2">Uredi detalje</button><button type="button" class="button outline" id="copy">Kopiraj upit</button><a class="button dark" id="email-draft">Otvori e-mail nacrt</a></div><p id="copy-status" role="status"></p>
+          </section>
+        </form>
+      </div></div>
+    </div></section>
+
+    <section class="wrap section info" id="pitanja"><div><h2>Prije dogovora</h2><p>Korisne informacije za prvi razgovor o novoj kuhinji.</p></div><div class="faq"><details><summary>Moram li imati tlocrt?</summary><p>Za prvi upit nije obavezan. Okvirne dimenzije i fotografija prostora su dobar početak. Konačne mjere provjeravaju se prije izrade.</p></details><details><summary>Mogu li spojiti ideje iz više kuhinja?</summary><p>Odaberite primjer koji najbolje opisuje stil, a u napomeni dodajte detalje s drugih fotografija, poput boje fronti, radne ploče ili tipa ručkica.</p></details><details><summary>Kada mogu saznati cijenu i rok?</summary><p>Nakon što NovaAmbienta pregleda upit i s vama dogovori mjere, materijale i obim radova.</p></details></div></section>
+
+    <section class="contact section" id="kontakt"><div class="wrap contact-grid"><div><p class="kicker">NOVO SARAJEVO</p><h2>Kontakt i lokacija</h2><address>Nedima Filipovića 3<br>71000 Sarajevo, BiH</address><div class="actions"><a href="https://www.google.com/maps/search/?api=1&amp;query=NovaAmbienta%2C%20Nedima%20Filipovi%C4%87a%203%2C%20Sarajevo" target="_blank" rel="noopener noreferrer" class="button light">Otvori mapu</a><a href="https://novaambienta.com/kontakt/" target="_blank" rel="noopener noreferrer" class="text-link">Službeni kontakt</a></div></div><div class="contact-links"><a href="tel:+38733208534">+387 33 208 534</a><a href="mailto:info@novaambienta.com">info@novaambienta.com</a><p>Dogovorite razgovor ili provjerite termin prije dolaska.</p></div></div></section>
+  </main>
+  <footer class="wrap footer"><a class="brand" href="#pocetak" aria-label="NovaAmbienta, početna">Nova<span>Ambienta</span><i></i></a><small>Prijedlog kuhinjskog planera · Taktmera</small><a href="https://novaambienta.com/" target="_blank" rel="noopener noreferrer">Službena stranica</a></footer>
+  <div class="mobile-actions"><a href="tel:+38733208534">Pozovi</a><a class="button dark" href="#planer">Pripremi upit</a></div>
+  <dialog id="lightbox" aria-labelledby="photo-title"><button type="button" id="close-photo" class="icon-button" aria-label="Zatvori fotografiju">×</button><img id="photo" alt=""><div class="photo-footer"><h2 id="photo-title"></h2><button type="button" class="button dark" id="pick-photo">Želim sličnu kuhinju</button></div></dialog>
+</body>
+</html>
